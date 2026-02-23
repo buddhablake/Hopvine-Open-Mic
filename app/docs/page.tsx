@@ -52,7 +52,7 @@ export default function DocsPage() {
           <Card>
             <Flex direction="column" gap="3">
               <Flex direction="column" gap="1">
-                <Text size="2">1. Go to <Link href="/login">/login</Link> on any device.</Text>
+                <Text size="2">1. Go to <Link href="https://hopvine-open-mic.vercel.app/login" target="_blank">hopvine-open-mic.vercel.app/login</Link> on any device.</Text>
                 <Text size="2">2. Enter the shared username and password.</Text>
                 <Text size="2">3. You&apos;ll be taken to the Admin screen.</Text>
               </Flex>
@@ -76,7 +76,7 @@ export default function DocsPage() {
             <Flex direction="column" gap="3">
               <Heading size="4">Open Sign-Ups</Heading>
               <Flex direction="column" gap="1">
-                <Text size="2">1. On the <Link href="/admin">Admin screen</Link>, tap <Text as="span" size="2" weight="bold">Open Sign-Ups</Text> and confirm.</Text>
+                <Text size="2">1. On the <Link href="https://hopvine-open-mic.vercel.app/admin" target="_blank">Admin screen</Link>, tap <Text as="span" size="2" weight="bold">Open Sign-Ups</Text> and confirm.</Text>
                 <Text size="2">2. A new event is created for tonight, named with today&apos;s date.</Text>
                 <Text size="2">3. Open the sign-up screen on the bar tablet and leave it there for performers.</Text>
               </Flex>
@@ -123,7 +123,7 @@ export default function DocsPage() {
             <Flex direction="column" gap="3">
               <Heading size="4">Review the Set List</Heading>
               <Flex direction="column" gap="1">
-                <Text size="2">1. Go to the <Link href="/host">Host screen</Link> (log in if prompted).</Text>
+                <Text size="2">1. Go to <Link href="https://hopvine-open-mic.vercel.app/host" target="_blank">hopvine-open-mic.vercel.app/host</Link> (log in if prompted).</Text>
                 <Text size="2">2. You&apos;ll see the <Text as="span" size="2" weight="bold">Main Set List</Text> (up to 15 performers) and the <Text as="span" size="2" weight="bold">Spillover Pool</Text>.</Text>
                 <Text size="2">3. Drag and drop rows within either list to reorder. Numbers update automatically.</Text>
                 <Text size="2">4. The two lists are independent — you cannot move a performer from one list to the other.</Text>
@@ -189,7 +189,7 @@ export default function DocsPage() {
           <Heading size="5">Good to Know</Heading>
           <Card>
             <Flex direction="column" gap="2">
-              <Text size="2">• Performers reach the results page via the QR code shown after they sign up. You can also visit <Link href="/results">/results</Link> directly.</Text>
+              <Text size="2">• Performers reach the results page via the QR code shown after they sign up. You can also visit <Link href="https://hopvine-open-mic.vercel.app/results" target="_blank">hopvine-open-mic.vercel.app/results</Link> directly.</Text>
               <Text size="2">• The lottery cap is 15 performers for the main set. Everyone else goes to the spillover pool.</Text>
               <Text size="2">• If something goes wrong before going live, use Reset Event Data and start again from Open Sign-Ups.</Text>
               <Text size="2">• There is no logout button. Sessions expire automatically after 48 hours.</Text>
