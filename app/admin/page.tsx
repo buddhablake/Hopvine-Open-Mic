@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import NextLink from "next/link";
 import {
   AlertDialog,
   Badge,
@@ -90,7 +91,12 @@ export default function AdminPage() {
   return (
     <Container size="3" p="6">
       <Flex direction="column" gap="6">
-        <Heading size="7">Admin</Heading>
+        <Flex align="center" justify="between">
+          <Heading size="7">Admin</Heading>
+          <Button variant="ghost" asChild>
+            <NextLink href="/docs">Staff Guide</NextLink>
+          </Button>
+        </Flex>
 
         {/* Event status panel */}
         <Card>
