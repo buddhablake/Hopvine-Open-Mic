@@ -91,7 +91,7 @@ export default function SignUpPage() {
             </Box>
           </>
         ) : (
-          <Text size="4" align="center" color="gray">
+          <Text size="8" align="center" color="gray">
             Sign-ups are closed for tonight. Check the results page to see the
             set list.
           </Text>
@@ -144,10 +144,8 @@ export default function SignUpPage() {
             <Dialog.Title>You&apos;re in the lottery!</Dialog.Title>
             <QRCodeSVG value={resultsUrl} size={200} />
             <Dialog.Description align="center">
-              The set list will be announced by your host around 7:45. Scan
-              this code or visit the link to see if you made the cut — and
-              stick around either way, because the spillover list fills in as
-              the night goes on.
+              Scan this code to see the set list after the lottery closes at 7:45. Each performer has an equal chance of being selected for tonight&apos;s show.
+              15 performers will be randomly selected.Everyone else goes to the spillover list — if time allows, performers on the spillover list will be called up in order.
             </Dialog.Description>
             <Button size="3" onClick={handleDone}>
               Done

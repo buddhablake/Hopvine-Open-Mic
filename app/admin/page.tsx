@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
-import NextLink from "next/link";
+import { StaffNav } from "@/components/StaffNav";
 import {
   AlertDialog,
   Badge,
@@ -93,9 +93,7 @@ export default function AdminPage() {
       <Flex direction="column" gap="6">
         <Flex align="center" justify="between">
           <Heading size="7">Admin</Heading>
-          <Button variant="ghost" asChild>
-            <NextLink href="/docs">Staff Guide</NextLink>
-          </Button>
+          <StaffNav />
         </Flex>
 
         {/* Event status panel */}
@@ -125,87 +123,102 @@ export default function AdminPage() {
           </Flex>
         </Card>
 
-        {/* Actions */}
-        <Flex gap="3">
-          <AlertDialog.Root>
-            <AlertDialog.Trigger>
-              <Button>Open Sign-Ups</Button>
-            </AlertDialog.Trigger>
-            <AlertDialog.Content maxWidth="400px">
-              <Flex direction="column" gap="4">
-                <AlertDialog.Title>Open Sign-Ups?</AlertDialog.Title>
-                <AlertDialog.Description>
-                  This will create a new event for tonight and replace the
-                  current active event. The previous event data is preserved.
-                </AlertDialog.Description>
-                <Flex gap="3" justify="end">
-                  <AlertDialog.Cancel>
-                    <Button variant="soft" color="gray">
-                      Cancel
-                    </Button>
-                  </AlertDialog.Cancel>
-                  <AlertDialog.Action>
-                    <Button onClick={handleOpenSignups}>Open Sign-Ups</Button>
-                  </AlertDialog.Action>
-                </Flex>
-              </Flex>
-            </AlertDialog.Content>
-          </AlertDialog.Root>
-
-          {event?.status === "signup_open" && (
-            <AlertDialog.Root>
-              <AlertDialog.Trigger>
-                <Button color="orange">Trigger Lottery</Button>
-              </AlertDialog.Trigger>
-              <AlertDialog.Content maxWidth="400px">
-                <Flex direction="column" gap="4">
-                  <AlertDialog.Title>Trigger the Lottery?</AlertDialog.Title>
-                  <AlertDialog.Description>
-                    This will randomly assign the set list from the current
-                    sign-ups. The results page will not go live until the host
-                    publishes.
-                  </AlertDialog.Description>
-                  <Flex gap="3" justify="end">
-                    <AlertDialog.Cancel>
-                      <Button variant="soft" color="gray">
-                        Cancel
-                      </Button>
-                    </AlertDialog.Cancel>
-                    <AlertDialog.Action>
-                      <Button color="orange" onClick={handleTriggerLottery}>
-                        Trigger Lottery
-                      </Button>
-                    </AlertDialog.Action>
+        {/* Open Sign-Ups */}
+        <Card>
+          <Flex direction="column" gap="3">
+            <Flex direction="column" gap="1">
+              <Heading size="4">Open Sign-Ups</Heading>
+              <Text size="2" color="gray">
+                Use this at the start of each open mic night. Creates a new event for tonight — performers can then sign up on the bar tablet.
+              </Text>
+            </Flex>
+            <Box>
+              <AlertDialog.Root>
+                <AlertDialog.Trigger>
+                  <Button>Open Sign-Ups</Button>
+                </AlertDialog.Trigger>
+                <AlertDialog.Content maxWidth="400px">
+                  <Flex direction="column" gap="4">
+                    <AlertDialog.Title>Open Sign-Ups?</AlertDialog.Title>
+                    <AlertDialog.Description>
+                      This will create a new event for tonight and replace the
+                      current active event. The previous event data is preserved.
+                    </AlertDialog.Description>
+                    <Flex gap="3" justify="end">
+                      <AlertDialog.Cancel>
+                        <Button variant="soft" color="gray">
+                          Cancel
+                        </Button>
+                      </AlertDialog.Cancel>
+                      <AlertDialog.Action>
+                        <Button onClick={handleOpenSignups}>Open Sign-Ups</Button>
+                      </AlertDialog.Action>
+                    </Flex>
                   </Flex>
-                </Flex>
-              </AlertDialog.Content>
-            </AlertDialog.Root>
-          )}
-        </Flex>
+                </AlertDialog.Content>
+              </AlertDialog.Root>
+            </Box>
+          </Flex>
+        </Card>
 
         {/* Sign-up list */}
-        {signups && signups.length > 0 && (
+        {(event?.status === "signup_open" || (signups && signups.length > 0)) && (
           <Card>
             <Flex direction="column" gap="3">
-              <Heading size="4">Sign-ups ({signups.length})</Heading>
-              <Table.Root>
-                <Table.Header>
-                  <Table.Row>
-                    <Table.ColumnHeaderCell>#</Table.ColumnHeaderCell>
-                    <Table.ColumnHeaderCell>Name</Table.ColumnHeaderCell>
-                    <Table.ColumnHeaderCell>Time</Table.ColumnHeaderCell>
-                  </Table.Row>
-                </Table.Header>
-                <Table.Body>
-                  {signups.map((signup, index) => (
-                    <Table.Row key={signup._id}>
-                      <Table.Cell>{index + 1}</Table.Cell>
-                      <Table.Cell>{signup.performerName}</Table.Cell>
-                      <Table.Cell>{formatTime(signup.createdAt)}</Table.Cell>
+              <Heading size="4">Sign-ups ({signups?.length ?? 0})</Heading>
+              {signups && signups.length > 0 ? (
+                <Table.Root>
+                  <Table.Header>
+                    <Table.Row>
+                      <Table.ColumnHeaderCell>#</Table.ColumnHeaderCell>
+                      <Table.ColumnHeaderCell>Name</Table.ColumnHeaderCell>
+                      <Table.ColumnHeaderCell>Time</Table.ColumnHeaderCell>
                     </Table.Row>
-                  ))}
-                </Table.Body>
-              </Table.Root>
+                  </Table.Header>
+                  <Table.Body>
+                    {signups.map((signup, index) => (
+                      <Table.Row key={signup._id}>
+                        <Table.Cell>{index + 1}</Table.Cell>
+                        <Table.Cell>{signup.performerName}</Table.Cell>
+                        <Table.Cell>{formatTime(signup.createdAt)}</Table.Cell>
+                      </Table.Row>
+                    ))}
+                  </Table.Body>
+                </Table.Root>
+              ) : (
+                <Text size="2" color="gray">No sign-ups yet.</Text>
+              )}
+              {event?.status === "signup_open" && (
+                <Box>
+                  <AlertDialog.Root>
+                    <AlertDialog.Trigger>
+                      <Button color="orange">Trigger Lottery</Button>
+                    </AlertDialog.Trigger>
+                    <AlertDialog.Content maxWidth="400px">
+                      <Flex direction="column" gap="4">
+                        <AlertDialog.Title>Trigger the Lottery?</AlertDialog.Title>
+                        <AlertDialog.Description>
+                          This will randomly assign the set list from the current
+                          sign-ups. The results page will not go live until the host
+                          publishes.
+                        </AlertDialog.Description>
+                        <Flex gap="3" justify="end">
+                          <AlertDialog.Cancel>
+                            <Button variant="soft" color="gray">
+                              Cancel
+                            </Button>
+                          </AlertDialog.Cancel>
+                          <AlertDialog.Action>
+                            <Button color="orange" onClick={handleTriggerLottery}>
+                              Trigger Lottery
+                            </Button>
+                          </AlertDialog.Action>
+                        </Flex>
+                      </Flex>
+                    </AlertDialog.Content>
+                  </AlertDialog.Root>
+                </Box>
+              )}
             </Flex>
           </Card>
         )}

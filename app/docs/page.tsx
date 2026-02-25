@@ -1,6 +1,6 @@
 "use client";
 
-import NextLink from "next/link";
+import { StaffNav } from "@/components/StaffNav";
 import {
   Button,
   Callout,
@@ -20,9 +20,7 @@ export default function DocsPage() {
 
         <Flex align="center" justify="between">
           <Heading size="7">Staff Guide</Heading>
-          <Button variant="ghost" asChild>
-            <NextLink href="/admin">← Back to Admin</NextLink>
-          </Button>
+          <StaffNav />
         </Flex>
 
         <Text color="gray">

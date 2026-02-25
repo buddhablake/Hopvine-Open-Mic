@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
+import { StaffNav } from "@/components/StaffNav";
 import {
   AlertDialog,
   Button,
@@ -61,7 +62,10 @@ export default function HostPage() {
     return (
       <Container size="3" p="6">
         <Flex direction="column" gap="4">
-          <Heading size="7">Host</Heading>
+          <Flex align="center" justify="between">
+            <Heading size="7">Host</Heading>
+            <StaffNav />
+          </Flex>
           <Text color="gray">No set list to manage right now.</Text>
         </Flex>
       </Container>
@@ -71,7 +75,10 @@ export default function HostPage() {
   return (
     <Container size="3" p="6">
       <Flex direction="column" gap="6">
-        <Heading size="7">Host</Heading>
+        <Flex align="center" justify="between">
+          <Heading size="7">Host</Heading>
+          <StaffNav />
+        </Flex>
 
         {isEditable ? (
           <>
