@@ -58,7 +58,7 @@ export default function SignUpPage() {
 
   return (
     <Container size="2">
-      <Flex direction="column" align="center" justify="center" gap="6" minHeight="100vh" p="6">
+      <Flex direction="column" align="center" justify="center" gap="6" height="100vh">
         <Image
           src="/hopvine-logo.png"
           alt="Hopvine Pub"
@@ -70,7 +70,7 @@ export default function SignUpPage() {
         {isOpen ? (
           <>
             <Text size="5" align="center" weight="medium">
-              {event.name}
+              Hopvine Open Mic Sign-up
             </Text>
             <Box width="100%">
               <form onSubmit={handleSubmit}>

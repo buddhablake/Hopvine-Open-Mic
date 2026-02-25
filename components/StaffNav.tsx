@@ -7,6 +7,7 @@ import { Button, Flex } from "@radix-ui/themes";
 const NAV_ITEMS = [
   { href: "/admin", label: "Admin" },
   { href: "/host", label: "Host" },
+  { href: "/results", label: "Set List" },
   { href: "/docs", label: "Staff Guide" },
 ];
 

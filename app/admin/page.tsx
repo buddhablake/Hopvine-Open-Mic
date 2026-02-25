@@ -97,7 +97,7 @@ export default function AdminPage() {
         </Flex>
 
         {/* Event status panel */}
-        <Card>
+        {/* <Card>
           <Flex direction="column" gap="3">
             <Heading size="4">Current Event</Heading>
             {event ? (
@@ -121,7 +121,7 @@ export default function AdminPage() {
               <Text color="gray">No active event.</Text>
             )}
           </Flex>
-        </Card>
+        </Card> */}
 
         {/* Open Sign-Ups */}
         <Card>
@@ -188,7 +188,7 @@ export default function AdminPage() {
               ) : (
                 <Text size="2" color="gray">No sign-ups yet.</Text>
               )}
-              {event?.status === "signup_open" && (
+              {event?.status === "signup_open" && signups && signups.length > 0 && (
                 <Box>
                   <AlertDialog.Root>
                     <AlertDialog.Trigger>
@@ -224,7 +224,7 @@ export default function AdminPage() {
         )}
 
         {/* Danger zone */}
-        <Separator size="4" />
+        {/* <Separator size="4" />
         <Card>
           <Flex direction="column" gap="4">
             <Flex direction="column" gap="2">
@@ -246,7 +246,7 @@ export default function AdminPage() {
               </Button>
             </Box>
           </Flex>
-        </Card>
+        </Card> */}
       </Flex>
 
       {/* Reset confirmation dialog */}
