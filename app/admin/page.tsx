@@ -272,7 +272,7 @@ export default function AdminPage() {
           if (!open) setConfirmText("");
         }}
       >
-        <Dialog.Content maxWidth="440px">
+        <Dialog.Content maxWidth="440px" onOpenAutoFocus={(e) => e.preventDefault()}>
           <Flex direction="column" gap="4">
             <Dialog.Title>Close This Event?</Dialog.Title>
             <Dialog.Description>
