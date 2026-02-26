@@ -115,7 +115,7 @@ export default function AdminPage() {
                     <Flex direction="column" gap="4">
                       <AlertDialog.Title>Open Sign-Ups?</AlertDialog.Title>
                       <AlertDialog.Description>
-                        This will start tonight's event and open sign-ups on the bar tablet.
+                        This will start tonight&apos;s event and open sign-ups on the bar tablet.
                       </AlertDialog.Description>
                       <Flex gap="3" justify="end">
                         <AlertDialog.Cancel>
@@ -257,7 +257,7 @@ export default function AdminPage() {
                 </Button>
               </Flex>
               <Text size="2" color="gray">
-                Tonight's set list is public. Close the event when the night is done.
+                Tonight&apos;s set list is public. Close the event when the night is done.
               </Text>
             </Flex>
           </Card>
