@@ -22,6 +22,13 @@ export default function SignUpPage() {
   const submitSignup = useMutation(api.signups.submitSignup);
   const seedDatabase = useMutation(api.seed.seedDatabase);
 
+   const signups = useQuery(
+    api.signups.getSignups,
+    event ? { eventId: event._id } : "skip"
+  );
+
+  const numberOfSignups = signups ? signups.length : 0;
+
   const [name, setName] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -89,6 +96,9 @@ export default function SignUpPage() {
                 </Flex>
               </form>
             </Box>
+            <Text size="6" align="center" color="gray">
+              {numberOfSignups} signups so far
+            </Text>
           </>
         ) : (
           <Text size="8" align="center" color="gray">
