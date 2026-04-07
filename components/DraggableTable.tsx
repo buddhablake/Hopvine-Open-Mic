@@ -6,6 +6,7 @@ import {
   DragEndEvent,
   KeyboardSensor,
   PointerSensor,
+  TouchSensor,
   closestCenter,
   useSensor,
   useSensors,
@@ -18,12 +19,8 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Flex, IconButton, Table } from "@radix-ui/themes";
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  DragHandleDots2Icon,
-} from "@radix-ui/react-icons";
+import { Flex, Table } from "@radix-ui/themes";
+import { DragHandleDots2Icon } from "@radix-ui/react-icons";
 
 export interface Row {
   id: string;
@@ -31,21 +28,7 @@ export interface Row {
   performerName: string;
 }
 
-interface SortableRowProps {
-  row: Row;
-  isFirst: boolean;
-  isLast: boolean;
-  onMoveUp: () => void;
-  onMoveDown: () => void;
-}
-
-function SortableRow({
-  row,
-  isFirst,
-  isLast,
-  onMoveUp,
-  onMoveDown,
-}: SortableRowProps) {
+function SortableRow({ row }: { row: Row }) {
   const {
     attributes,
     listeners,
@@ -65,6 +48,7 @@ function SortableRow({
 
   const handleStyle: React.CSSProperties = {
     cursor: isDragging ? "grabbing" : "grab",
+    touchAction: "manipulation",
   };
 
   return (
@@ -76,28 +60,6 @@ function SortableRow({
       </Table.Cell>
       <Table.Cell width="48px">{row.position}</Table.Cell>
       <Table.Cell>{row.performerName}</Table.Cell>
-      <Table.Cell width="72px">
-        <Flex gap="1" align="center">
-          <IconButton
-            variant="ghost"
-            size="1"
-            disabled={isFirst}
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={onMoveUp}
-          >
-            <ArrowUpIcon />
-          </IconButton>
-          <IconButton
-            variant="ghost"
-            size="1"
-            disabled={isLast}
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={onMoveDown}
-          >
-            <ArrowDownIcon />
-          </IconButton>
-        </Flex>
-      </Table.Cell>
     </Table.Row>
   );
 }
@@ -117,7 +79,8 @@ export function DraggableTable({ rows, onReorder }: DraggableTableProps) {
   }, [rows]);
 
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { activationConstraint: { distance: 8 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     })
@@ -130,17 +93,6 @@ export function DraggableTable({ rows, onReorder }: DraggableTableProps) {
     const oldIndex = items.findIndex((r) => r.id === active.id);
     const newIndex = items.findIndex((r) => r.id === over.id);
     const reordered = arrayMove(items, oldIndex, newIndex).map((row, i) => ({
-      ...row,
-      position: i + 1,
-    }));
-
-    setItems(reordered);
-    onReorder(reordered);
-  }
-
-  function handleMove(index: number, direction: "up" | "down") {
-    const targetIndex = direction === "up" ? index - 1 : index + 1;
-    const reordered = arrayMove(items, index, targetIndex).map((row, i) => ({
       ...row,
       position: i + 1,
     }));
@@ -165,19 +117,11 @@ export function DraggableTable({ rows, onReorder }: DraggableTableProps) {
               <Table.ColumnHeaderCell width="40px" />
               <Table.ColumnHeaderCell width="48px">#</Table.ColumnHeaderCell>
               <Table.ColumnHeaderCell>Performer</Table.ColumnHeaderCell>
-              <Table.ColumnHeaderCell width="72px" />
             </Table.Row>
           </Table.Header>
           <Table.Body>
-            {items.map((row, index) => (
-              <SortableRow
-                key={row.id}
-                row={row}
-                isFirst={index === 0}
-                isLast={index === items.length - 1}
-                onMoveUp={() => handleMove(index, "up")}
-                onMoveDown={() => handleMove(index, "down")}
-              />
+            {items.map((row) => (
+              <SortableRow key={row.id} row={row} />
             ))}
           </Table.Body>
         </Table.Root>
