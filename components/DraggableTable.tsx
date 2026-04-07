@@ -1,67 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  DndContext,
-  DragEndEvent,
-  KeyboardSensor,
-  PointerSensor,
-  TouchSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
-import {
-  SortableContext,
-  arrayMove,
-  sortableKeyboardCoordinates,
-  useSortable,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
-import { Flex, Table } from "@radix-ui/themes";
-import { DragHandleDots2Icon } from "@radix-ui/react-icons";
+import { Flex, IconButton, Table } from "@radix-ui/themes";
+import { ArrowDownIcon, ArrowUpIcon } from "@radix-ui/react-icons";
 
 export interface Row {
   id: string;
   position: number;
   performerName: string;
-}
-
-function SortableRow({ row }: { row: Row }) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: row.id });
-
-  // Minimal drag-state styling — the only permitted custom CSS in this project
-  const rowStyle: React.CSSProperties = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
-    backgroundColor: isDragging ? "var(--accent-2)" : undefined,
-  };
-
-  const handleStyle: React.CSSProperties = {
-    cursor: isDragging ? "grabbing" : "grab",
-    touchAction: "manipulation",
-  };
-
-  return (
-    <Table.Row ref={setNodeRef} style={rowStyle} {...attributes}>
-      <Table.Cell width="40px" style={handleStyle} {...listeners}>
-        <Flex align="center" justify="center">
-          <DragHandleDots2Icon />
-        </Flex>
-      </Table.Cell>
-      <Table.Cell width="48px" onTouchStart={(e) => e.preventDefault()}>{row.position}</Table.Cell>
-      <Table.Cell onTouchStart={(e) => e.preventDefault()}>{row.performerName}</Table.Cell>
-    </Table.Row>
-  );
 }
 
 interface DraggableTableProps {
@@ -72,60 +18,57 @@ interface DraggableTableProps {
 export function DraggableTable({ rows, onReorder }: DraggableTableProps) {
   const [items, setItems] = useState<Row[]>(rows);
 
-  // Sync with external data (e.g. Convex real-time updates) when the set of
-  // IDs changes — but not on every reorder to avoid overwriting local state.
   useEffect(() => {
     setItems(rows);
   }, [rows]);
 
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(TouchSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    })
-  );
-
-  function handleDragEnd(event: DragEndEvent) {
-    const { active, over } = event;
-    if (!over || active.id === over.id) return;
-
-    const oldIndex = items.findIndex((r) => r.id === active.id);
-    const newIndex = items.findIndex((r) => r.id === over.id);
-    const reordered = arrayMove(items, oldIndex, newIndex).map((row, i) => ({
-      ...row,
-      position: i + 1,
-    }));
-
-    setItems(reordered);
-    onReorder(reordered);
+  function handleMove(index: number, direction: "up" | "down") {
+    const targetIndex = direction === "up" ? index - 1 : index + 1;
+    const reordered = [...items];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(targetIndex, 0, moved);
+    const updated = reordered.map((row, i) => ({ ...row, position: i + 1 }));
+    setItems(updated);
+    onReorder(updated);
   }
 
   return (
-    <DndContext
-      sensors={sensors}
-      collisionDetection={closestCenter}
-      onDragEnd={handleDragEnd}
-    >
-      <SortableContext
-        items={items.map((r) => r.id)}
-        strategy={verticalListSortingStrategy}
-      >
-        <Table.Root variant="surface">
-          <Table.Header>
-            <Table.Row>
-              <Table.ColumnHeaderCell width="40px" />
-              <Table.ColumnHeaderCell width="48px">#</Table.ColumnHeaderCell>
-              <Table.ColumnHeaderCell>Performer</Table.ColumnHeaderCell>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
-            {items.map((row) => (
-              <SortableRow key={row.id} row={row} />
-            ))}
-          </Table.Body>
-        </Table.Root>
-      </SortableContext>
-    </DndContext>
+    <Table.Root variant="surface">
+      <Table.Header>
+        <Table.Row>
+          <Table.ColumnHeaderCell width="48px">#</Table.ColumnHeaderCell>
+          <Table.ColumnHeaderCell>Performer</Table.ColumnHeaderCell>
+          <Table.ColumnHeaderCell width="72px" />
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {items.map((row, index) => (
+          <Table.Row key={row.id}>
+            <Table.Cell>{row.position}</Table.Cell>
+            <Table.Cell>{row.performerName}</Table.Cell>
+            <Table.Cell>
+              <Flex gap="1" align="center">
+                <IconButton
+                  variant="ghost"
+                  size="1"
+                  disabled={index === 0}
+                  onClick={() => handleMove(index, "up")}
+                >
+                  <ArrowUpIcon />
+                </IconButton>
+                <IconButton
+                  variant="ghost"
+                  size="1"
+                  disabled={index === items.length - 1}
+                  onClick={() => handleMove(index, "down")}
+                >
+                  <ArrowDownIcon />
+                </IconButton>
+              </Flex>
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Root>
   );
 }
