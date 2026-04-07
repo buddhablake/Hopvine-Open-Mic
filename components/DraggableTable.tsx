@@ -51,11 +51,6 @@ function SortableRow({ row }: { row: Row }) {
     touchAction: "manipulation",
   };
 
-  const cellStyle: React.CSSProperties = {
-    userSelect: "none",
-    WebkitUserSelect: "none",
-  };
-
   return (
     <Table.Row ref={setNodeRef} style={rowStyle} {...attributes}>
       <Table.Cell width="40px" style={handleStyle} {...listeners}>
@@ -63,8 +58,8 @@ function SortableRow({ row }: { row: Row }) {
           <DragHandleDots2Icon />
         </Flex>
       </Table.Cell>
-      <Table.Cell width="48px" style={cellStyle}>{row.position}</Table.Cell>
-      <Table.Cell style={cellStyle}>{row.performerName}</Table.Cell>
+      <Table.Cell width="48px">{row.position}</Table.Cell>
+      <Table.Cell>{row.performerName}</Table.Cell>
     </Table.Row>
   );
 }
@@ -116,7 +111,7 @@ export function DraggableTable({ rows, onReorder }: DraggableTableProps) {
         items={items.map((r) => r.id)}
         strategy={verticalListSortingStrategy}
       >
-        <Table.Root variant="surface">
+        <Table.Root variant="surface" style={{ userSelect: "none", WebkitUserSelect: "none" } as React.CSSProperties}>
           <Table.Header>
             <Table.Row>
               <Table.ColumnHeaderCell width="40px" />
