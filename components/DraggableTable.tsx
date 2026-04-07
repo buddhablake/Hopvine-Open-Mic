@@ -44,13 +44,16 @@ function SortableRow({ row }: { row: Row }) {
     transition,
     opacity: isDragging ? 0.5 : 1,
     backgroundColor: isDragging ? "var(--accent-2)" : undefined,
-    userSelect: "none",
-    WebkitUserSelect: "none",
   };
 
   const handleStyle: React.CSSProperties = {
     cursor: isDragging ? "grabbing" : "grab",
     touchAction: "manipulation",
+  };
+
+  const cellStyle: React.CSSProperties = {
+    userSelect: "none",
+    WebkitUserSelect: "none",
   };
 
   return (
@@ -60,8 +63,8 @@ function SortableRow({ row }: { row: Row }) {
           <DragHandleDots2Icon />
         </Flex>
       </Table.Cell>
-      <Table.Cell width="48px">{row.position}</Table.Cell>
-      <Table.Cell>{row.performerName}</Table.Cell>
+      <Table.Cell width="48px" style={cellStyle}>{row.position}</Table.Cell>
+      <Table.Cell style={cellStyle}>{row.performerName}</Table.Cell>
     </Table.Row>
   );
 }
