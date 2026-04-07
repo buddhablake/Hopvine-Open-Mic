@@ -44,6 +44,8 @@ function SortableRow({ row }: { row: Row }) {
     transition,
     opacity: isDragging ? 0.5 : 1,
     backgroundColor: isDragging ? "var(--accent-2)" : undefined,
+    userSelect: "none",
+    WebkitUserSelect: "none",
   };
 
   const handleStyle: React.CSSProperties = {
