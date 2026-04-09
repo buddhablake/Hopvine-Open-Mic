@@ -29,7 +29,6 @@ export default function HostPage() {
   const addPerformer = useMutation(api.setList.addPerformer);
 
   const [performerName, setPerformerName] = useState("");
-  const [adding, setAdding] = useState(false);
 
   const main: Row[] = (setListData?.main ?? []).map((e) => ({
     id: e._id,
@@ -61,16 +60,11 @@ export default function HostPage() {
 
   async function handleAddPerformer() {
     if (!event || !performerName.trim()) return;
-    setAdding(true);
-    try {
-      await addPerformer({
-        eventId: event._id,
-        performerName: performerName.trim(),
-      });
-      setPerformerName("");
-    } finally {
-      setAdding(false);
-    }
+    await addPerformer({
+      eventId: event._id,
+      performerName: performerName.trim(),
+    });
+    setPerformerName("");
   }
 
   async function handleGoLive() {
@@ -147,9 +141,9 @@ export default function HostPage() {
                     <AlertDialog.Trigger>
                       <Button
                         size="2"
-                        disabled={!performerName.trim() || adding}
+                        disabled={!performerName.trim()}
                       >
-                        {adding ? "Adding…" : "Add"}
+                        Add
                       </Button>
                     </AlertDialog.Trigger>
                     <AlertDialog.Content maxWidth="400px">
