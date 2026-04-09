@@ -124,7 +124,6 @@ export const addPerformer = mutation({
       isSpillover,
     });
 
-    return { isSpillover };
   },
 });
 
