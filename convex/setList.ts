@@ -85,6 +85,48 @@ export const reorderSetList = mutation({
   },
 });
 
+export const addPerformer = mutation({
+  args: {
+    eventId: v.id("events"),
+    performerName: v.string(),
+  },
+  handler: async (ctx, { eventId, performerName }) => {
+    const event = await ctx.db.get(eventId);
+    if (
+      !event ||
+      (event.status !== "lottery_pending" && event.status !== "reorder_pending")
+    ) {
+      throw new Error("Can only add performers before the set list goes live");
+    }
+
+    const signupId = await ctx.db.insert("signups", {
+      eventId,
+      performerName,
+      createdAt: Date.now(),
+    });
+
+    const entries = await ctx.db
+      .query("setList")
+      .filter((q) => q.eq(q.field("eventId"), eventId))
+      .collect();
+
+    const mainCount = entries.filter((e) => !e.isSpillover).length;
+
+    const isSpillover = mainCount >= 15;
+    const pool = entries.filter((e) => e.isSpillover === isSpillover);
+    const position = pool.length + 1;
+
+    await ctx.db.insert("setList", {
+      eventId,
+      signupId,
+      performerName,
+      position,
+      isSpillover,
+    });
+
+  },
+});
+
 export const publishSetList = mutation({
   args: { eventId: v.id("events") },
   handler: async (ctx, { eventId }) => {
